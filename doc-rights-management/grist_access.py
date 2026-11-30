@@ -286,7 +286,7 @@ def repair_workspace_guests(cur, workspace_id):
 def repair_org_guests(cur, org_id):
     """The org's guests group = direct users of the org's non-deleted
     workspaces, including the workspaces' guests groups
-    (see _repairOrgGuests — must be called AFTER repair_workspace_guests)."""
+    (see _repairOrgGuests in app/gen-server/lib/homedb/HomeDBManager.ts — must be called AFTER repair_workspace_guests)."""
     cur.execute(
         """SELECT g.id FROM acl_rules a JOIN groups g ON g.id = a.group_id
            WHERE a.org_id = %s AND g.name = 'guests'""", (org_id,))
